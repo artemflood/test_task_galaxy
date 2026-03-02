@@ -1,0 +1,270 @@
+.section {
+  margin-top: 24px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+
+  > h2 {
+    font-weight: 600;
+    font-size: 45px;
+    line-height: 60px;
+    letter-spacing: 0;
+    color: #231f20;
+  }
+
+  > p {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 30px;
+    letter-spacing: 0;
+    color: rgb(0 0 0 / 50%);
+  }
+}
+
+.columns {
+  margin-top: 22px;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+}
+
+.column {
+  flex: 0 0 660px;
+  width: 660px;
+  display: grid;
+  gap: 20px;
+}
+
+.smallRow {
+  display: grid;
+  grid-template-columns: repeat(2, 320px);
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  border-radius: 29px;
+  background: linear-gradient(58.39deg, #000 -24.48%, rgb(0 0 0 / 0%) 86.47%);
+  opacity: 0.9;
+  overflow: hidden;
+}
+
+.cardLarge {
+  width: 660px;
+  height: 300px;
+}
+
+.cardSmall {
+  width: 320px;
+  height: 300px;
+}
+
+.cardLabel {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.metricCard {
+  background: #f6f6f6;
+  opacity: 1;
+}
+
+.metricBlob {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.metricBlueA .metricBlob {
+  background:
+    radial-gradient(180px 200px at 75% 76%, rgb(9 78 255 / 75%) 0%, rgb(9 78 255 / 0%) 70%),
+    radial-gradient(220px 220px at 78% 84%, rgb(9 78 255 / 36%) 0%, rgb(9 78 255 / 0%) 72%);
+}
+
+.metricBlueB .metricBlob {
+  background:
+    radial-gradient(240px 220px at 66% 72%, rgb(44 103 255 / 74%) 0%, rgb(44 103 255 / 0%) 72%),
+    radial-gradient(250px 250px at 62% 82%, rgb(44 103 255 / 36%) 0%, rgb(44 103 255 / 0%) 76%);
+}
+
+.metricTitle {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  width: 213px;
+  height: 60px;
+  color: #231f20;
+  font-family: Montserrat, sans-serif;
+  font-weight: 600;
+  font-size: 45px;
+  line-height: 60px;
+  letter-spacing: 0;
+  text-align: left;
+  z-index: 1;
+}
+
+.metricSubtitle {
+  position: absolute;
+  top: 86px;
+  left: 40px;
+  color: rgb(0 0 0 / 50%);
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: left;
+  z-index: 1;
+}
+
+.testimonialCard {
+  background: #f6f6f6;
+  opacity: 1;
+}
+
+.quoteIcon {
+  position: absolute;
+  top: 38px;
+  left: 30px;
+  width: 33px;
+  height: 25px;
+}
+
+.testimonialText {
+  position: absolute;
+  top: 90px;
+  left: 30px;
+  width: 444px;
+  min-height: 72px;
+  color: #000;
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.author {
+  position: absolute;
+  left: 30px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.authorAvatar {
+  width: 56px;
+  height: 55px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.authorName {
+  color: #000;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.authorCompany {
+  color: #000;
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.testimonialCardSmall {
+  .quoteIcon {
+    top: 38px;
+    left: 20px;
+  }
+
+  .testimonialText {
+    top: 90px;
+    left: 20px;
+    width: 280px;
+    min-height: 96px;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: 0;
+    vertical-align: middle;
+  }
+
+  .author {
+    left: 20px;
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    gap: 8px;
+
+    h2 {
+      font-size: 34px;
+      line-height: 42px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+
+  .columns {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .column {
+    width: 320px;
+    flex-basis: 320px;
+    gap: 12px;
+  }
+
+  .smallRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cardLarge {
+    width: 320px;
+    height: 300px;
+    flex: 0 0 320px;
+  }
+
+  .cardSmall {
+    width: 320px;
+    height: 300px;
+    flex: 0 0 320px;
+  }
+
+  .metricTitle {
+    top: 20px;
+    left: 24px;
+  }
+
+  .metricSubtitle {
+    top: 86px;
+    left: 24px;
+  }
+}

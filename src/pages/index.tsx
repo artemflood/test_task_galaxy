@@ -3,9 +3,12 @@ import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { useEffect, useState } from "react";
 
 import { HEADER_NAV_ITEMS } from "@/config/navigation";
+import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
 import { HeroSection } from "@/components/sections/Hero/HeroSection";
+import { HowItWorksSection } from "@/components/sections/HowItWorks/HowItWorksSection";
 import { LatestContractsSection } from "@/components/sections/LatestContracts/LatestContractsSection";
+import { PeopleLovedSection } from "@/components/sections/PeopleLoved/PeopleLovedSection";
 import styles from "@/styles/Home.module.scss";
 import type {
   Contract,
@@ -109,7 +112,11 @@ export default function Home({
             searchQuery={searchQuery}
             isSearching={isSearching}
           />
+          <HowItWorksSection />
+          <PeopleLovedSection />
         </main>
+
+        <Footer />
       </div>
     </>
   );

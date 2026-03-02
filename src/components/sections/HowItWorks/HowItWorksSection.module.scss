@@ -1,0 +1,141 @@
+.section {
+  width: 100%;
+}
+
+.heading {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+
+  h2 {
+    width: min(911px, 100%);
+    font-weight: 600;
+    font-size: 45px;
+    line-height: 60px;
+    letter-spacing: 0;
+    color: #231f20;
+  }
+
+  p {
+    margin-top: 8px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 30px;
+    letter-spacing: 0;
+    color: rgb(0 0 0 / 50%);
+  }
+}
+
+.cards {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 23px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 400px;
+  width: 400px;
+  height: 400px;
+  border-radius: 29px;
+  overflow: hidden;
+}
+
+.cardImage {
+  object-fit: cover;
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(58.39deg, #000 -24.48%, rgb(0 0 0 / 0%) 86.47%);
+  opacity: 0.9;
+}
+
+.step,
+.cardTitle,
+.cardDescription {
+  position: relative;
+  z-index: 1;
+}
+
+.step {
+  margin-top: 184px;
+  margin-left: 41px;
+  width: 84px;
+  height: 29px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 21px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #fff;
+  background: #0935fe;
+}
+
+.cardTitle {
+  margin-top: 14px;
+  margin-left: 41px;
+  width: 301px;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 27px;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.cardDescription {
+  margin-top: 16px;
+  margin-left: 41px;
+  width: 210px;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .heading h2 {
+    font-size: 34px;
+    line-height: 42px;
+  }
+
+  .heading p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .cards {
+    gap: 12px;
+  }
+
+  .card {
+    flex-basis: 320px;
+    width: 320px;
+    height: 320px;
+  }
+
+  .step {
+    margin-top: 140px;
+    margin-left: 22px;
+  }
+
+  .cardTitle {
+    margin-left: 22px;
+    width: 260px;
+    font-size: 20px;
+  }
+
+  .cardDescription {
+    margin-left: 22px;
+  }
+}
