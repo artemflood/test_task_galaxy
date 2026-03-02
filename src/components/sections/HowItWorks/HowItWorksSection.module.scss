@@ -1,5 +1,8 @@
 .section {
-  width: 100%;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 40px;
+  box-sizing: border-box;
 }
 
 .heading {
@@ -30,6 +33,7 @@
   margin-top: 34px;
   display: flex;
   flex-wrap: nowrap;
+  justify-content: center;
   gap: 23px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -104,6 +108,10 @@
 }
 
 @media (max-width: 768px) {
+  .section {
+    padding: 0 16px;
+  }
+
   .heading h2 {
     font-size: 34px;
     line-height: 42px;

@@ -1,7 +1,25 @@
 .section {
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding-left: 40px;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.sectionSearch {
+  .heading {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .gridSearch {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .emptyMessage {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 .heading {
@@ -34,16 +52,26 @@
   color: #344054 !important;
 }
 
+.emptyMessage {
+  text-align: center;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgb(0 0 0 / 50%);
+  padding: 48px 40px;
+  margin: 0;
+}
+
 .grid {
   list-style: none;
   display: flex;
   flex-wrap: nowrap;
   gap: 23px;
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0 24px 8px;
+  padding: 0 40px 8px;
   box-sizing: border-box;
   scroll-snap-type: x proximity;
 
@@ -55,6 +83,28 @@
     background: rgb(16 24 40 / 20%);
     border-radius: 999px;
   }
+}
+
+.gridSearch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 28px;
+  overflow: visible;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0 40px 8px;
+  box-sizing: border-box;
+  scroll-snap-type: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.gridSearch .card {
+  width: 400px;
+  flex: initial;
 }
 
 .card {
@@ -181,6 +231,7 @@
   justify-content: center;
   cursor: pointer;
   z-index: 2;
+  transition: opacity 0.2s ease;
 
   svg {
     width: 19.2437px;
@@ -188,6 +239,10 @@
     transform: rotate(45deg);
     opacity: 1;
   }
+}
+
+.cornerButton:hover {
+  opacity: 0.85;
 }
 
 @media (max-width: 768px) {
@@ -215,5 +270,13 @@
 
   .grid {
     padding: 0 16px 8px;
+  }
+
+  .gridSearch {
+    justify-content: center;
+    row-gap: 16px;
+    width: 100%;
+    padding: 0 16px 8px;
+    margin: 0 0 8px;
   }
 }

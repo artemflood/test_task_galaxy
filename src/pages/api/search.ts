@@ -32,9 +32,12 @@ export default async function handler(
 
   const contracts = getContracts();
   const substringMatches = searchContractsBySubstring(contracts, query);
-  const byId = new Map<string, SearchResultContract>(
-    substringMatches.map((contract) => [contract.id, contract]),
-  );
+  const byId = new Map<string, SearchResultContract>();
+  const aiPriorityIds: string[] = [];
+
+  for (const contract of substringMatches) {
+    byId.set(contract.id, contract);
+  }
 
   if (hasOpenAiKey) {
     const aiResult = await searchContractsWithAi(contracts, query);
@@ -47,8 +50,15 @@ export default async function handler(
         }
 
         const aiCompanySummary = aiResult.companySummaries[id];
+        const mergedDescription =
+          typeof aiCompanySummary === "string" && aiCompanySummary.trim()
+            ? `${contract.description} ${aiCompanySummary}`.trim()
+            : contract.description;
+
+        aiPriorityIds.push(id);
         byId.set(id, {
           ...contract,
+          description: mergedDescription,
           aiCompanySummary:
             typeof aiCompanySummary === "string" ? aiCompanySummary : undefined,
         });
@@ -56,6 +66,11 @@ export default async function handler(
     }
   }
 
-  const results = Array.from(byId.values());
+  const orderedIds = [
+    ...new Set([...aiPriorityIds, ...Array.from(byId.keys())]),
+  ];
+  const results = orderedIds
+    .map((id) => byId.get(id))
+    .filter((item): item is SearchResultContract => Boolean(item));
   res.status(200).json({ query, total: results.length, results });
 }

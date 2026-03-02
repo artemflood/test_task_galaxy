@@ -90,6 +90,19 @@ export default function Home({
   const displayedContracts: SearchResultContract[] = searchQuery
     ? searchResults
     : latestContracts;
+  const isSearchMode = searchQuery.trim().length > 0;
+  const handleSearchSubmit = (value: string) => {
+    setSearchQuery(value.trim());
+  };
+
+  useEffect(() => {
+    if (!searchQuery || isSearching) return;
+    const timer = requestAnimationFrame(() => {
+      const target = document.getElementById("latest-contracts");
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(timer);
+  }, [searchQuery, isSearching]);
 
   return (
     <>
@@ -102,18 +115,30 @@ export default function Home({
         <section id="top" className={styles.firstScreen}>
           <Header logoText="TEST TASK" navItems={HEADER_NAV_ITEMS} />
           <div className={styles.heroWrap}>
-            <HeroSection onSearchSubmit={setSearchQuery} />
+            <HeroSection onSearchSubmit={handleSearchSubmit} />
           </div>
         </section>
 
         <main className={styles.main}>
-          <LatestContractsSection
-            contracts={displayedContracts}
-            searchQuery={searchQuery}
-            isSearching={isSearching}
-          />
-          <HowItWorksSection />
-          <PeopleLovedSection />
+          {isSearchMode ? (
+            <LatestContractsSection
+              contracts={displayedContracts}
+              searchQuery={searchQuery}
+              isSearching={isSearching}
+              mode="search"
+            />
+          ) : (
+            <>
+              <LatestContractsSection
+                contracts={displayedContracts}
+                searchQuery={searchQuery}
+                isSearching={isSearching}
+                mode="latest"
+              />
+              <HowItWorksSection />
+              <PeopleLovedSection />
+            </>
+          )}
         </main>
 
         <Footer />

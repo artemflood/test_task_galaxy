@@ -58,7 +58,7 @@ export async function searchContractsWithAi(
         {
           role: "system",
           content:
-            "You are a contract search engine. Return strictly valid JSON with keys relevantIds (string[]) and companySummaries (object where key is contract id and value is one concise sentence about provider company).",
+            "You are a contract search engine. Return strictly valid JSON with keys relevantIds (string[]) and companySummaries (object where key is contract id and value is a concise 1-2 sentence overview of provider company, around 180-300 characters).",
         },
         {
           role: "user",
@@ -67,7 +67,7 @@ export async function searchContractsWithAi(
             contracts: contractsForPrompt,
             constraints: {
               maxResults: 10,
-              summaryLength: "one sentence",
+              summaryLength: "1-2 sentences, around 180-300 chars",
             },
           }),
         },

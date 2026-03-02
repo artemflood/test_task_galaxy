@@ -1,5 +1,9 @@
 .section {
   margin-top: 24px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 24px 40px 0;
+  box-sizing: border-box;
   display: grid;
   justify-items: center;
   text-align: center;
@@ -25,6 +29,7 @@
 .columns {
   margin-top: 22px;
   display: flex;
+  flex-wrap: nowrap;
   gap: 24px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -217,6 +222,7 @@
 
 @media (max-width: 768px) {
   .section {
+    padding: 24px 16px 0;
     gap: 8px;
 
     h2 {

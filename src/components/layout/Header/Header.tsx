@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { NavItem } from "@/config/navigation";
 
 import styles from "./Header.module.scss";
+import { HEADER_ACTIONS, TOP_HASH } from "@/utils/header.constants";
 
 type HeaderProps = {
   logoText: string;
@@ -11,12 +12,12 @@ type HeaderProps = {
 };
 
 export function Header({ logoText, navItems }: HeaderProps) {
-  const [activeHref, setActiveHref] = useState("#top");
+  const [activeHref, setActiveHref] = useState(TOP_HASH);
 
   useEffect(() => {
     const syncHash = () => {
       const hash = window.location.hash;
-      setActiveHref(hash || "#top");
+      setActiveHref(hash || TOP_HASH);
     };
 
     syncHash();
@@ -47,12 +48,11 @@ export function Header({ logoText, navItems }: HeaderProps) {
         </nav>
 
         <div className={styles.actions}>
-          <button type="button" className={styles.loginButton}>
-            Login
-          </button>
-          <button type="button" className={styles.signupButton}>
-            Sign Up
-          </button>
+          {HEADER_ACTIONS.map((action) => (
+            <button key={action.id} type="button" className={styles[action.className]}>
+              {action.label}
+            </button>
+          ))}
         </div>
       </div>
     </header>
