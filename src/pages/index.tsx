@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { HEADER_NAV_ITEMS } from "@/config/navigation";
 import { Header } from "@/components/layout/Header/Header";
 import { HeroSection } from "@/components/sections/Hero/HeroSection";
+import { LatestContractsSection } from "@/components/sections/LatestContracts/LatestContractsSection";
 import styles from "@/styles/Home.module.scss";
 import type {
   Contract,
@@ -83,7 +84,9 @@ export default function Home({
     };
   }, [searchQuery]);
 
-  const displayedContracts = searchQuery ? searchResults : latestContracts.slice(0, 6);
+  const displayedContracts: SearchResultContract[] = searchQuery
+    ? searchResults
+    : latestContracts;
 
   return (
     <>
@@ -101,24 +104,11 @@ export default function Home({
         </section>
 
         <main className={styles.main}>
-          <section id="latest-contracts">
-            <h2>{searchQuery ? "Search Result" : "Latest Contracts Post"}</h2>
-            <p>
-              {searchQuery
-                ? `Query: "${searchQuery}" | Found: ${displayedContracts.length}`
-                : `Total: ${latestContracts.length}`}
-            </p>
-            {isSearching ? <p>Searching...</p> : null}
-            <ul className={styles.list}>
-              {displayedContracts.map((contract) => (
-                <li key={contract.id}>
-                  <strong>{contract.title}</strong>
-                  <p>{contract.description}</p>
-                  <p>{contract.company}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <LatestContractsSection
+            contracts={displayedContracts}
+            searchQuery={searchQuery}
+            isSearching={isSearching}
+          />
         </main>
       </div>
     </>

@@ -21,7 +21,7 @@
 .main {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 72px 24px 40px;
   display: grid;
   gap: 34px;
 }
@@ -33,14 +33,8 @@
   }
 }
 
-.list {
-  margin-top: 12px;
-  display: grid;
-  gap: 10px;
-
-  li {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
+@media (max-width: 768px) {
+  .main {
+    padding: 42px 16px 24px;
   }
 }
