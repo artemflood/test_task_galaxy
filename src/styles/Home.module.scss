@@ -1,0 +1,46 @@
+.page {
+  min-height: 100svh;
+}
+
+.firstScreen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: url("/hero_bg.png") center / cover no-repeat;
+}
+
+.heroWrap {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 34px;
+}
+
+@media (max-width: 768px) {
+  .heroWrap {
+    align-items: flex-start;
+    padding-top: 12px;
+  }
+}
+
+.list {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+
+  li {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+  }
+}
